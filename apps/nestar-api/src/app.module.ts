@@ -5,6 +5,8 @@ import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver } from '@nestjs/apollo';
 import { AppResolver } from './app.resolver.js';
+import { ComponentsModule } from './components/components.module.js';
+import { DatabaseModule } from './database/database.module.js';
 
 @Module({
 	// env dan variable uqib olish uchun
@@ -16,6 +18,8 @@ import { AppResolver } from './app.resolver.js';
 			uploads: false,
 			autoSchemaFile: true,
 		}),
+		ComponentsModule,
+		DatabaseModule,
 	],
 	controllers: [AppController],
 	providers: [AppService, AppResolver],
