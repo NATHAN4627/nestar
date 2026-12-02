@@ -2,7 +2,6 @@
 /dist
 /node_modules
 /build
-/notes
 
 # TypeScript build cache
 *.tsbuildinfo
