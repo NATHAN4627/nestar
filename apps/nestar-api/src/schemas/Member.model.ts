@@ -43,7 +43,7 @@ const MemberSchema = new Schema(
 			type: String,
 		},
 
-		mmeberImage: {
+		memberImage: {
 			type: String,
 			default: '',
 		},
