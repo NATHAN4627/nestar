@@ -7,6 +7,7 @@ import { ApolloDriver } from '@nestjs/apollo';
 import { AppResolver } from './app.resolver.js';
 import { ComponentsModule } from './components/components.module.js';
 import { DatabaseModule } from './database/database.module.js';
+import { T } from './libs/types/common.js';
 
 @Module({
 	// env dan variable uqib olish uchun
@@ -17,6 +18,14 @@ import { DatabaseModule } from './database/database.module.js';
 			playground: true,
 			uploads: false,
 			autoSchemaFile: true,
+			formatError: (error: T) => {
+				const graphqlFormattedError = {
+					code: error?.extensions.code,
+					message:
+						error?.extensions?.exception?.response?.message || error?.extensions?.response?.message || error?.message,
+				};
+				return graphqlFormattedError;
+			},
 		}),
 		ComponentsModule,
 		DatabaseModule,
