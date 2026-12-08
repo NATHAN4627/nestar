@@ -41,7 +41,7 @@ export class MemberService {
 		if (!isMatch) {
 			throw new InternalServerErrorException(Message.WRONG_PASSWORD);
 		}
-		response.accessToken = await this.authService.createToken(response);
+		//response.accessToken = await this.authService.createToken(response);
 
 		return response;
 	}
