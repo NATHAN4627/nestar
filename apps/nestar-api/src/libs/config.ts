@@ -5,3 +5,4 @@ export const shapeIntoMongoObjectId = (target: any) => {
 };
 
 export const availableAgentSorts = ['createdAt', 'updatedAt', 'memberViews', 'memberLikes', 'memberRank'];
+export const availableMemberSorts = ['createdAt', 'updatedAt', 'memberViews', 'memberLikes'];
