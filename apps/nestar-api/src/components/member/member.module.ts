@@ -10,5 +10,6 @@ import { ViewModule } from '../view/view.module';
 	// Schema integration
 	imports: [MongooseModule.forFeature([{ name: 'Member', schema: MemberSchema }]), AuthModule, ViewModule],
 	providers: [MemberResolver, MemberService],
+	exports: [MemberService],
 })
 export class MemberModule {}
