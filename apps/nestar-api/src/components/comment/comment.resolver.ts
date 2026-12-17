@@ -1,11 +1,9 @@
-import { BadRequestException, UseGuards } from '@nestjs/common';
+import { UseGuards } from '@nestjs/common';
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { isMongoId } from 'class-validator';
 import type { ObjectId } from 'mongoose';
 import { CommentInput, CommentsInquiry } from '../../libs/dto/comment/comment.input.js';
 import { Comment, Comments } from '../../libs/dto/comment/comment.js';
 import { CommentUpdate } from '../../libs/dto/comment/comment.update.js';
-import { Message } from '../../libs/enums/common.enum.js';
 import { MemberType } from '../../libs/enums/member.enum.js';
 import { AuthMember } from '../auth/decorators/authMember.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';

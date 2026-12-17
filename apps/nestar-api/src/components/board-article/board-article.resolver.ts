@@ -1,6 +1,5 @@
-import { BadRequestException, UseGuards } from '@nestjs/common';
+import { UseGuards } from '@nestjs/common';
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { isMongoId } from 'class-validator';
 import type { ObjectId } from 'mongoose';
 import { shapeIntoMongoObjectId } from '../../libs/config.js';
 import {
@@ -10,7 +9,6 @@ import {
 } from '../../libs/dto/board-article/board-article.input.js';
 import { BoardArticle, BoardArticles } from '../../libs/dto/board-article/board-article.js';
 import { BoardArticleUpdate } from '../../libs/dto/board-article/board-article.update.js';
-import { Message } from '../../libs/enums/common.enum.js';
 import { MemberType } from '../../libs/enums/member.enum.js';
 import { AuthMember } from '../auth/decorators/authMember.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';

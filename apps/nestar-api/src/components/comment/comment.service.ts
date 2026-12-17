@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model, ObjectId } from 'mongoose';
-import { lookupMember, shapeIntoMongoObjectId } from '../../libs/config.js';
+import { lookupMember } from '../../libs/config.js';
 import type { CommentInput, CommentsInquiry } from '../../libs/dto/comment/comment.input.js';
 import type { Comment, Comments } from '../../libs/dto/comment/comment.js';
 import type { CommentUpdate } from '../../libs/dto/comment/comment.update.js';
