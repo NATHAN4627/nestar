@@ -1,7 +1,6 @@
 import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { mongo } from 'mongoose';
-import type { ClientSession, FilterQuery, Model, ObjectId, PipelineStage } from 'mongoose';
+import type { Model, ObjectId } from 'mongoose';
 import { lookupMember, shapeIntoMongoObjectId } from '../../libs/config.js';
 import type {
 	AllBoardArticlesInquiry,
@@ -12,7 +11,6 @@ import type { BoardArticle, BoardArticles } from '../../libs/dto/board-article/b
 import type { BoardArticleUpdate } from '../../libs/dto/board-article/board-article.update.js';
 import { BoardArticleStatus } from '../../libs/enums/board-article.enum.js';
 import { Direction, Message } from '../../libs/enums/common.enum.js';
-import { LikeGroup } from '../../libs/enums/like.enum.js';
 import { ViewGroup } from '../../libs/enums/view.enum.js';
 import { MemberService } from '../member/member.service.js';
 import { ViewService } from '../view/view.service.js';

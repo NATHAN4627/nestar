@@ -1,9 +1,9 @@
 import { Field, InputType, Int } from '@nestjs/graphql';
 import { IsIn, IsNotEmpty, IsOptional, Length, Min } from 'class-validator';
+import { availableCommentSorts } from '../../config.js';
+import { CommentGroup } from '../../enums/comment.enum.js';
+import { Direction } from '../../enums/common.enum.js';
 import type { ObjectId } from 'mongoose';
-import { CommentGroup } from '../../enums/comment.enum';
-import { Direction } from '../../enums/common.enum';
-import { availableCommentSorts } from '../../config';
 
 @InputType()
 export class CommentInput {
