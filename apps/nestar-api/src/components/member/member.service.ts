@@ -10,6 +10,7 @@ import { MemberUpdate } from '../../libs/dto/member/member.update';
 import { StatisticModifier, T } from '../../libs/types/common';
 import { ViewService } from '../view/view.service';
 import { ViewGroup } from '../../libs/enums/view.enum';
+import type { ClientSession } from 'mongoose';
 
 @Injectable()
 export class MemberService {
@@ -147,10 +148,10 @@ export class MemberService {
 		return result;
 	}
 
-	public async memberStatsEditor(input: StatisticModifier): Promise<Member> {
+	public async memberStatsEditor(input: StatisticModifier, session?: ClientSession): Promise<Member> {
 		const { _id, targetKey, modifier } = input;
 		const result = await this.memberModel
-			.findOneAndUpdate({ _id }, { $inc: { [targetKey]: modifier } }, { new: true })
+			.findOneAndUpdate({ _id }, { $inc: { [targetKey]: modifier } }, { new: true, session })
 			.exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 
