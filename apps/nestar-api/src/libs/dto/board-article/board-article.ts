@@ -2,18 +2,7 @@ import { Field, Int, ObjectType } from '@nestjs/graphql';
 import type { ObjectId } from 'mongoose';
 import { BoardArticleCategory, BoardArticleStatus } from '../../enums/board-article.enum.js';
 import { Member, TotalCounter } from '../member/member.js';
-
-@ObjectType()
-class MeLiked {
-	@Field(() => String)
-	memberId: ObjectId;
-
-	@Field(() => String)
-	likeRefId: ObjectId;
-
-	@Field(() => Boolean)
-	myFavorite: boolean;
-}
+import { MeLiked } from '../like/like.js';
 
 @ObjectType()
 export class BoardArticle {

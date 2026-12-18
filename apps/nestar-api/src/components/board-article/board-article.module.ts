@@ -4,6 +4,7 @@ import BoardArticleSchema from '../../schemas/BoardArticle.model.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { MemberModule } from '../member/member.module.js';
 import { ViewModule } from '../view/view.module.js';
+import { LikeModule } from '../like/like.module.js';
 import { BoardArticleResolver } from './board-article.resolver.js';
 import { BoardArticleService } from './board-article.service.js';
 
@@ -13,6 +14,7 @@ import { BoardArticleService } from './board-article.service.js';
 		AuthModule,
 		MemberModule,
 		ViewModule,
+		LikeModule,
 	],
 	providers: [BoardArticleResolver, BoardArticleService],
 	exports: [BoardArticleService],

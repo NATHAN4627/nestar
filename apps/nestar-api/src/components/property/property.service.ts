@@ -17,6 +17,9 @@ import { ViewGroup } from '../../libs/enums/view.enum';
 import { PropertyUpdate } from '../../libs/dto/property/property.update';
 import moment from 'moment';
 import { lookupMember, shapeIntoMongoObjectId } from '../../libs/config';
+import { LikeService } from '../like/like.service.js';
+import { LikeInput } from '../../libs/dto/like/like.input.js';
+import { LikeGroup } from '../../libs/enums/like.enum.js';
 
 @Injectable()
 export class PropertyService {
@@ -24,6 +27,7 @@ export class PropertyService {
 		@InjectModel('Property') private readonly propertyModel: Model<Property>,
 		private memberService: MemberService,
 		private viewService: ViewService,
+		private likeService: LikeService,
 	) {}
 
 	public async createProperty(input: PropertyInput): Promise<Property> {
@@ -44,7 +48,7 @@ export class PropertyService {
 				propertyStatus: PropertyStatus.ACTIVE,
 			};
 
-			const targetProperty = await this.propertyModel.findOne(search).lean().exec();
+			const targetProperty = await this.propertyModel.findOne(search).lean<Property>().exec();
 			if (!targetProperty) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
 			if (memberId) {
@@ -58,7 +62,12 @@ export class PropertyService {
 					});
 					targetProperty.propertyViews++;
 				}
-				// meLikes
+				const likeInput = {
+					memberId: memberId,
+					likeRefId: propertyId,
+					likeGroup: LikeGroup.PROPERTY,
+				};
+				targetProperty.meLiked = await this.likeService.checkLikeExistence(likeInput);
 			}
 
 			const memberData = await this.memberService.getMember(null, targetProperty.memberId);
@@ -192,6 +201,29 @@ export class PropertyService {
 			.exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 
+		return result;
+	}
+
+	/** LIKES */
+	public async likeTargetProperty(memberId: ObjectId, likeRefId: ObjectId): Promise<Property> {
+		const target = await this.propertyModel.findOne({ _id: likeRefId, propertyStatus: PropertyStatus.ACTIVE }).exec();
+		if (!target) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
+
+		const input: LikeInput = {
+			memberId: memberId,
+			likeRefId: likeRefId,
+			likeGroup: LikeGroup.PROPERTY,
+		};
+
+		// LIKE TOGGLE via Like modules
+		const modifier = await this.likeService.toggleLike(input);
+		const result = await this.propertyStatsEditor({
+			_id: likeRefId,
+			targetKey: 'propertyLikes',
+			modifier: modifier,
+		});
+
+		if (!result) throw new InternalServerErrorException(Message.SOMETHING_WENT_WRONG);
 		return result;
 	}
 

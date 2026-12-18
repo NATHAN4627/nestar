@@ -1,12 +1,12 @@
 import { Schema } from 'mongoose';
-import { ViewGroup } from '../libs/enums/view.enum.js';
+import { LikeGroup } from '../libs/enums/like.enum.js';
 
 
 const LikeSchema = new Schema(
 	{
 		likeGroup: {
 			type: String,
-			enum: ViewGroup,
+			enum: LikeGroup,
 			required: true,
 		},
 
