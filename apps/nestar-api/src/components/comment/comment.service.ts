@@ -61,7 +61,7 @@ export class CommentService {
 	}
 
 	public async updateComment(memberId: ObjectId, input: CommentUpdate): Promise<Comment> {
-		const { _id } = input;
+		const { _id, commentStatus } = input;
 		const result = await this.commentModel.findOneAndUpdate(
 			{
 				_id: _id,
@@ -74,6 +74,11 @@ export class CommentService {
 			},
 		);
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
+
+		if (commentStatus === CommentStatus.DELETE) {
+			await this.decrementCommentCount(result);
+		}
+
 		return result;
 	}
 
@@ -106,8 +111,39 @@ export class CommentService {
 	/** ADMIN */
 
 	public async removeCommentByAdmin(input: ObjectId): Promise<Comment> {
-		const result = await this.commentModel.findByIdAndDelete(input);
+		const result = await this.commentModel.findByIdAndDelete(input).exec();
 		if (!result) throw new InternalServerErrorException(Message.REMOVE_FAILED);
+
+		if (result.commentStatus === CommentStatus.ACTIVE) {
+			await this.decrementCommentCount(result);
+		}
+
 		return result;
+	}
+
+	private async decrementCommentCount(comment: Comment): Promise<void> {
+		switch (comment.commentGroup) {
+			case CommentGroup.PROPERTY:
+				await this.propertyService.propertyStatsEditor({
+					_id: comment.commentRefId,
+					targetKey: 'propertyComments',
+					modifier: -1,
+				});
+				break;
+			case CommentGroup.ARTICLE:
+				await this.boardArticleService.boardArticleStatsEditor({
+					_id: comment.commentRefId,
+					targetKey: 'articleComments',
+					modifier: -1,
+				});
+				break;
+			case CommentGroup.MEMBER:
+				await this.memberService.memberStatsEditor({
+					_id: comment.commentRefId,
+					targetKey: 'memberComments',
+					modifier: -1,
+				});
+				break;
+		}
 	}
 }
