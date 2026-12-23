@@ -56,6 +56,24 @@ export const lookupFollowerData = {
 	},
 };
 
+export const lookupFavorite = {
+	$lookup: {
+		from: 'members',
+		localField: 'favoriteProperty.memberId',
+		foreignField: '_id',
+		as: 'favoriteProperty.memberData',
+	},
+};
+
+export const lookupVisited = {
+	$lookup: {
+		from: 'members',
+		localField: 'visitedProperty.memberId',
+		foreignField: '_id',
+		as: 'visitedProperty.memberData',
+	},
+};
+
 export const availableCommentSorts = ['createdAt', 'updatedAt'];
 
 /** complex query */
