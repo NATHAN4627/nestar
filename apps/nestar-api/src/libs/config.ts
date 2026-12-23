@@ -59,7 +59,7 @@ export const lookupFollowerData = {
 export const availableCommentSorts = ['createdAt', 'updatedAt'];
 
 /** complex query */
-export const lokupAuthMemberLiked = (memberId: T, targetRefId: string = '$_id') => {
+export const lookupAuthMemberLiked = (memberId: T, targetRefId: string = '$_id') => {
 	return {
 		$lookup: {
 			from: 'likes',
