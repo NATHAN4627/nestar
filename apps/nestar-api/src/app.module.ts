@@ -8,6 +8,7 @@ import { AppResolver } from './app.resolver.js';
 import { ComponentsModule } from './components/components.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { T } from './libs/types/common.js';
+import { SocketModule } from './socket/socket.module';
 
 @Module({
 	// env dan variable uqib olish uchun
@@ -29,6 +30,7 @@ import { T } from './libs/types/common.js';
 		}),
 		ComponentsModule,
 		DatabaseModule,
+		SocketModule,
 	],
 	controllers: [AppController],
 	providers: [AppService, AppResolver],
