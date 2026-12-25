@@ -2,9 +2,8 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "declaration": false,
-    "rootDir": "./src",
-    "outDir": "../../dist/apps/nestar-batch",
-    "tsBuildInfoFile": "../../dist/apps/nestar-batch/tsconfig.app.tsbuildinfo"
+    "outDir": "../../dist/batch",
+    "tsBuildInfoFile": "../../dist/batch/tsconfig.app.tsbuildinfo"
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
