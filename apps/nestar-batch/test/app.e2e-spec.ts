@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import type { Server } from 'node:http';
 import request from 'supertest';
-import { NestarBatchModule } from './../src/nestar-batch.module.js';
+import { NestarBatchModule } from '../src/batch.module.js';
 
 describe('NestarBatchController (e2e)', () => {
 	let app: INestApplication<Server>;
