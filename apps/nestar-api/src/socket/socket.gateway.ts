@@ -11,7 +11,7 @@ export class SocketGateway implements OnGatewayInit {
 		this.logger.log(`WebSocket Server Initialized total: ${this.summaryClient}`);
 	}
 
-  handleConnection(client: WebSocket, ...args: any[]) {
+	handleConnection(client: WebSocket, ...args: any[]) {
 		this.summaryClient++;
 		this.logger.log(`== Client connected total: ${this.summaryClient} ==`);
 	}
